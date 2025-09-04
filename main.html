@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Teaching & IT Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx=".66" cy=".3" r=".7"><stop offset="0" stop-color="%23ffffff" stop-opacity=".1"/><stop offset="1" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="20" fill="url(%23a)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.2);
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .title {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 20px 40px;
+            border-bottom: 1px solid #ecf0f1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #3498db;
+            color: #3498db;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section h3 {
+            color: #3498db;
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            padding-left: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border: 1px solid #ecf0f1;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Project Showcase */
+        .project-item {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        .project-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .project-tech {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px 5px 0 0;
+        }
+
+        /* Achievement Badges */
+        .achievement {
+            display: inline-block;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Philosophy Statement */
+        .philosophy-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 6rem;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-left: 70px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -49px;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            background: #3498db;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+            }
+
+            .nav-item {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                gap: 15px;
+            }
+
+            .contact-item {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav { display: none; }
+            .section { display: block !important; }
+            .card:hover { transform: none; box-shadow: none; }
+            body { background: white; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="profile-photo">JP</div>
+            <h1>George Nunoo</h1>
+            <p class="title">IT Professional & Educator</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span> nungeorge@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>+233 24 375 6254</span>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <span>#</span>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <span>#</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" onclick="showSection('about')">About Me</a>
+                <a href="#" class="nav-item" onclick="showSection('education')">Education</a>
+                <a href="#" class="nav-item" onclick="showSection('teaching')">Teaching</a>
+                <a href="#" class="nav-item" onclick="showSection('professional')">IT & Projects</a>
+                <a href="#" class="nav-item" onclick="showSection('research')">Research</a>
+                <a href="#" class="nav-item" onclick="showSection('goals')">Goals</a>
+            </div>
+        </nav>
+
+        <!-- Content Sections -->
+        <main class="content">
+            <!-- About Me Section -->
+            <section id="about" class="section active">
+                <h2>About Me</h2>
+                <div class="philosophy-card">
+                    <h3 style="color: white; border: none; padding: 0; margin-bottom: 20px;">Professional Summary</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        I am a passionate educator and IT professional with ten (10) years of experience bridging the gap between technology and learning. My dual expertise in classroom instruction and technical innovation allows me to create engaging educational experiences while developing cutting-edge solutions for modern challenges.
+                    </p>
+                    <br>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        My approach combines pedagogical excellence with technical proficiency, ensuring that I can both inspire students to reach their potential and deliver robust technological solutions that drive organizational success.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3 style="color: #667eea; border: none; padding: 0;">Teaching Philosophy</h3>
+                        <p>I believe in creating inclusive, student-centered learning environments that foster critical thinking, collaboration, and real-world application of knowledge. Every student brings unique perspectives that enrich the classroom experience.</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="color: #764ba2; border: none; padding: 0;">Technical Approach</h3>
+                        <p>I approach technology as a tool for solving complex problems and enhancing human capabilities. My focus is on creating scalable, user-friendly solutions that make a meaningful impact on people's lives and work.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="section">
+                <h2>Educational Background</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 style="color: #2c3e50; border: none; padding: 0; margin-bottom: 10px;">Master's Degree in Information Technology</h3>
+                        <p><strong>University of Cape Coast</strong> | 2025 - till Date</p>
+                        <p>Specialization: Information Technology </p>
+                        <p>Relevant Coursework: Educational Psychology, Curriculum Development, Research Methods</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 style="color: #2c3e50; border: none; padding: 0; margin-bottom: 10px;">Bachelor's Degree in Information Technology</h3>
+                        <p><strong>University of Cape Coast</strong> | 2022 - 2024 </p>
+                        <p>Specialization: Information Technology</p>
+                        <p>Relevant Coursework: Computer Science, Mathematics, Statistics</p>
+                    </div>
+                </div>
+
+                <h3>Professional Certifications</h3>
+                <div class="skills-grid">
+                    <div class="achievement">ALX AI Essentials</div>
+                    <div class="achievement">PLP Software Development</div>
+                    <div class="achievement">Teaching License</div>
+                    <div class="achievement">[Additional Certification]</div>
+                    <div class="achievement">[Additional Certification]</div>
+                    <div class="achievement">[Additional Certification]</div>
+                </div>
+            </section>
+
+            <!-- Teaching Portfolio -->
+            <section id="teaching" class="section">
+                <h2>Teaching Portfolio</h2>
+                
+                <div class="philosophy-card">
+                    <h3 style="color: white; border: none; padding: 0; margin-bottom: 20px;">Teaching Philosophy Statement</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        "Education is not the filling of a pail, but the lighting of a fire." I believe in fostering curiosity, critical thinking, and collaborative learning. My classroom is a space where students feel safe to explore ideas, make mistakes, and grow both academically and personally.
+                    </p>
+                </div>
+
+                <h3>Teaching Experience</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4 style="color: #3498db; margin-bottom: 15px;">Class Teacher</h4>
+                        <p><strong>Kyinaso D/A Basic</strong> | 2021 - Till Date </p>
+                        <p><strong>Key Achievements:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Improved student performance by 80%</li>
+                            <li>Implemented innovative teaching methods</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: #3498db; margin-bottom: 15px;">Class Teacher</h4>
+                        <p><strong>Agona Port D/A Basic </strong> | 2020 - 2021 </p>
+                        <p><strong>Key Achievements:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Integrated technology in classroom instruction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Instructional Strategies & Technologies</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Interactive Whiteboards</div>
+                    <div class="skill-item">LMS Platforms</div>
+                    <div class="skill-item">Google Classroom</div>
+                    <div class="skill-item">Kahoot & Quizzes</div>
+                    <div class="skill-item">Project-Based Learning</div>
+                    <div class="skill-item">Differentiated Instruction</div>
+                </div>
+
+                <h3>Student Impact Evidence</h3>
+                <div class="project-item">
+                    <div class="project-title">Innovative STEM Integration Project</div>
+                    <p>Led a cross-curricular project that increased student engagement by 40% and improved test scores across all participating classes.</p>
+                    <span class="project-tech">Collaboration</span>
+                    <span class="project-tech">STEM</span>
+                    <span class="project-tech">Assessment</span>
+                </div>
+            </section>
+
+            <!-- Professional/IT Section -->
+            <section id="professional" class="section">
+                <h2>IT & Professional Experience</h2>
+
+                <h3>Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Web Development</div>
+                    <div class="skill-item">Database Management</div>
+                    <div class="skill-item">Content Creation</div>
+                    <div class="skill-item">Social Media Strategy</div>
+                    <div class="skill-item">Project Management</div>
+                    <div class="skill-item">Research & Analysis</div>
+                </div>
+
+                <h3>Soft Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Communication</div>
+                    <div class="skill-item">Team Collaboration</div>
+                    <div class="skill-item">Problem-Solving</div>
+                    <div class="skill-item">Adaptability</div>
+                    <div class="skill-item">Critical Thinking</div>
+                    <div class="skill-item">Leadership</div>
+                    <div class="skill-item">Time Management</div>
+                    <div class="skill-item">Attention to Detail</div>
+                </div>
+
+
+                <h3>Professional Experience</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">IT Professional | Pioneer Co-operative Credit Union</h4>
+                        <p><strong>2021 - 2024</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Maintained and secured banking software applications</li>
+                            <li>Managed core banking systems and ensured data integrity</li>
+                            <li>Supported digital banking services and system upgrades</li>
+                            <li>Provided technical assistance and training for staff</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">Social Media Manager | Freeman Foundation</h4>
+                        <p><strong>2020 - 2022</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Developed and executed social media strategies that grew audience engagement by 50% across platforms</li>
+                            <li>Planned and managed targeted campaigns, increasing follower base by 35% within one year</li>
+                            <li>Created compelling content tailored to brand goals, boosting awareness and donor engagement</li>
+                            <li>Collaborated with programme teams to amplify initiatives and drive community impact online</li>
+                        </ul>
+                    </div>
+                </div>
+                <h3>Featured Projects</h3>
+                <div class="project-item">
+                    <div class="project-title">Educational Technology Platform</div>
+                    <p>Designed and developed a comprehensive learning management system that serves over 500 students and teachers.</p>
+                    <span class="project-tech">HTML/CSS</span>
+                    <span class="project-tech">JavaScript</span>
+                    <span class="project-tech">Database</span>
+                    <span class="project-tech">UX Design</span>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-title">Research Data Analysis Tool</div>
+                    <p>Created automated analysis tools that reduced research processing time by 60% while improving accuracy and insights.</p>
+                    <span class="project-tech">Python</span>
+                    <span class="project-tech">Data Analysis</span>
+                    <span class="project-tech">Automation</span>
+                    <span class="project-tech">Visualization</span>
+                </div>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="section">
+                <h2>Research & Publications</h2>
+
+                <h3>Current Research Interests</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Educational Technology Integration</h4>
+                        <p>Investigating the impact of AI-powered learning tools on student engagement and academic performance in diverse classroom settings.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: #764ba2; margin-bottom: 15px;">Digital Literacy & Inclusion</h4>
+                        <p>Exploring strategies to bridge the digital divide and ensure equitable access to technology-enhanced learning opportunities.</p>
+                    </div>
+                </div>
+
+                <h3>Publications & Presentations</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">"Technology Integration in Modern Classrooms"</h4>
+                        <p><strong>Journal of Educational Innovation</strong> | [Year]</p>
+                        <p>Co-authored research paper examining best practices for incorporating digital tools in traditional teaching methods.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">"Bridging the Digital Divide in Education"</h4>
+                        <p><strong>National Education Conference</strong> | [Year]</p>
+                        <p>Presented findings on strategies for improving technology access in underserved communities.</p>
+                    </div>
+                </div>
+
+                <h3>Community Engagement</h3>
+                <div class="project-item">
+                    <div class="project-title">Welfare Secretary - [Organization Name]</div>
+                    <p>Led welfare initiatives that improved working conditions and employee satisfaction across multiple departments.</p>
+                    <span class="project-tech">Leadership</span>
+                    <span class="project-tech">Community Service</span>
+                    <span class="project-tech">Project Management</span>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="section">
+                <h2>Career Goals & Future Aspirations</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3 style="color: #667eea; border: none; padding: 0; margin-bottom: 20px;">Teaching Excellence</h3>
+                        <ul style="margin-left: 20px;">
+                            <li>Develop innovative curriculum that integrates emerging technologies</li>
+                            <li>Mentor next-generation educators in digital pedagogy</li>
+                            <li>Contribute to educational policy development at institutional level</li>
+                            <li>Establish a center for educational technology research</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 style="color: #764ba2; border: none; padding: 0; margin-bottom: 20px;">Technology Leadership</h3>
+                        <ul style="margin-left: 20px;">
+                            <li>Launch EdTech startup focused on accessible learning solutions</li>
+                            <li>Lead digital transformation initiatives in educational institutions</li>
+                            <li>Develop AI-powered tools for personalized learning</li>
+                            <li>Expand research in educational data analytics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="philosophy-card">
+                    <h3 style="color: white; border: none; padding: 0; margin-bottom: 20px;">Vision Statement</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        My vision is to create a future where technology and education seamlessly integrate to provide personalized, accessible, and engaging learning experiences for all students, regardless of their background or circumstances. I aim to be at the forefront of this transformation, contributing both as an educator and a technologist.
+                    </p>
+                </div>
+
+                <h3>Professional References</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4 style="color: #2c3e50; margin-bottom: 15px;">[Reference Name]</h4>
+                        <p><strong>Position:</strong> [Title]</p>
+                        <p><strong>Institution:</strong> [Organization]</p>
+                        <p><strong>Contact:</strong> [Email] | [Phone]</p>
+                        <p><em>Relationship: [How you know them]</em></p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: #2c3e50; margin-bottom: 15px;">[Reference Name]</h4>
+                        <p><strong>Position:</strong> [Title]</p>
+                        <p><strong>Institution:</strong> [Organization]</p>
+                        <p><strong>Contact:</strong> [Email] | [Phone]</p>
+                        <p><em>Relationship: [How you know them]</em></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add smooth scrolling and animation effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add typing effect to main title
+            const title = document.querySelector('.header h1');
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            setTimeout(typeWriter, 500);
+        });
+
+        // Print functionality
+        function printPortfolio() {
+            window.print();
+        }
+
+        // Export to PDF functionality (would require additional library in real implementation)
+        function exportToPDF() {
+            alert('PDF export functionality would be implemented with a library like jsPDF or by using the browser print-to-PDF feature.');
+        }
+    </script>
+</body>
+</html>
